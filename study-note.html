@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options study note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170e0d);--ink:light-dark(#1d1615,#f3ebe8);--mute:light-dark(#5d504d,#c2b3ae);
+--red:#c8102e;--redt:light-dark(#b00e28,#ff6b7d);--yel:#ffc72c;--panel:light-dark(#fff6dc,#2a1c15);--line:light-dark(#e6d9d3,#3d2b27);--jade:light-dark(#0c7a5a,#5fd3a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.prose{max-width:760px}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 16px;font-weight:800;color:var(--redt)}
+h3{font-size:20px;margin:28px 0 8px;line-height:1.25}
+p{margin:0 0 14px}
+a{color:var(--redt)}
+pre,.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px;font-size:15.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-weight:700}
+.hero{background:var(--red);color:#fff}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;color:#ffe9ec}
+.hero ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.hero li{background:rgba(0,0,0,.18);border-radius:10px;padding:10px 14px}
+.hero li b{color:var(--yel)}
+.hero svg{width:100%;height:auto;display:block}
+.small{font-size:14px;color:var(--mute)}
+.hero .small{color:#ffd6dc}
+nav.scroll{display:flex;gap:6px;white-space:nowrap;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:500;font-size:14.5px;padding:10px 12px;border-radius:8px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--panel);outline:none}
+@media(max-width:900px){nav.scroll{position:static}.hero .grid{grid-template-columns:minmax(0,1fr)}}
+section.band{border-bottom:1px solid var(--line)}
+section.alt{background:var(--panel)}
+section.alt th{background:var(--bg)}
+.story{background:var(--panel);border-left:6px solid var(--yel);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0}
+section.alt .story{background:var(--bg)}
+.story b:first-child{color:var(--redt)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px)}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:14px 0}
+.term{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.term h4{margin:0 0 4px;font-size:17px;color:var(--redt)}
+.term p{margin:0;font-size:15px}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border-radius:10px;padding:14px 16px;margin:12px 0;font-size:15px;line-height:1.8;overflow-x:auto;white-space:pre}
+section.alt .formula{background:var(--bg)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.steps li{counter-increment:s;padding:12px 14px 12px 52px;position:relative;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:11px;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.big{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--redt);line-height:1}
+.up{color:var(--jade);font-weight:800}.down{color:var(--redt);font-weight:800}
+details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}
+details[open]{padding-bottom:12px}
+.lab{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start;margin-top:18px}
+@media(max-width:760px){.lab{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:grid;gap:12px}
+.ctl label{display:grid;gap:2px;font-size:14.5px;font-weight:500}
+.ctl label span{display:flex;justify-content:space-between}
+.ctl output{font-weight:700;color:var(--redt)}
+input[type=range]{width:100%;height:32px;accent-color:var(--red)}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.res div{background:var(--panel);border-radius:10px;padding:10px 12px}
+.res small{display:block;color:var(--mute);font-size:13px}
+.res strong{font-size:22px}
+#chart{width:100%;height:280px;display:block}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14.5px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--red);background:var(--bg);color:var(--redt);cursor:pointer}
+button:hover{background:var(--red);color:#fff}
+.corr{display:grid;gap:6px;margin:14px 0}
+.corr div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.corr i{display:block;height:26px;border-radius:6px;background:var(--line);position:relative}
+.corr i b{position:absolute;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;padding:0 8px;color:#fff;font-style:normal;font-size:13px;white-space:nowrap}
+footer{background:var(--red);color:#ffe9ec}
+footer a{color:#fff}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.w8nav{background:#1d4fa0;font:600 15px/1.3 "Be Vietnam Pro",system-ui,sans-serif;position:relative;z-index:20}
+.w8nav div{max-width:1240px;margin:0 auto;padding:6px max(16px,4vw);display:flex;gap:6px;align-items:center;overflow-x:auto}
+.w8nav b{color:#ffd23f;margin-right:8px;flex:none;font-weight:800}
+.w8nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;flex:none;min-height:36px;display:inline-flex;align-items:center}
+.w8nav a:hover{background:rgba(255,255,255,.15)}
+.w8nav a[aria-current]{background:#ffd23f;color:#1d1b16}
+.w8nav a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+</style></head>
+<body><nav class="w8nav" aria-label="Week 8 materials"><div><b>Week 8 Options</b><a href="index.html">Recap</a><a href="game.html">Class game</a><a href="study-note.html" aria-current="page">Detailed study note</a></div></nav>
+
+<header class="band hero">
+<div class="wrap grid">
+<div>
+<p class="small" style="margin:0 0 6px">BAFI 3192 Risk Management · Topic 6</p>
+<h1>Options, explained with durian, phở and motorbikes</h1>
+<p>An option is a deposit on a decision. You pay a small premium now for the right, never the obligation, to buy or sell later at a price fixed today.</p>
+<ul>
+<li><b>Call</b> = right to buy. You win when prices go up.</li>
+<li><b>Put</b> = right to sell. You win when prices go down.</li>
+<li><b>Premium</b> = intrinsic value + time value. Black–Scholes puts a fair number on it.</li>
+<li><b>Caps, floors, collars and currency options</b> are the same idea applied to interest rates and exchange rates.</li>
+</ul>
+</div>
+<svg viewBox="0 0 520 400" role="img" aria-label="A durian on a blue plastic stool beside a price sign, with a call option payoff line that stays flat below the strike price and rises above it">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0233f"/><stop offset="1" stop-color="#a50c24"/></linearGradient>
+<linearGradient id="dur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7cf4a"/><stop offset="1" stop-color="#7f8f22"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="520" height="400" rx="22" fill="url(#sky)"/>
+<rect x="0" y="318" width="520" height="82" rx="0" fill="#8a0a1f"/>
+<path d="M0 318h520v60a22 22 0 0 1-22 22H22a22 22 0 0 1-22-22z" fill="#8a0a1f"/>
+<!-- payoff axes -->
+<line x1="40" y1="300" x2="490" y2="300" stroke="#ffd6dc" stroke-width="2"/>
+<line x1="40" y1="300" x2="40" y2="40" stroke="#ffd6dc" stroke-width="2"/>
+<text x="488" y="292" fill="#ffe9ec" font-size="14" text-anchor="end" font-family="Be Vietnam Pro,sans-serif">Durian price on Tết eve →</text>
+<text x="50" y="52" fill="#ffe9ec" font-size="14" font-family="Be Vietnam Pro,sans-serif">Profit</text>
+<!-- strike marker -->
+<line x1="250" y1="300" x2="250" y2="312" stroke="#ffc72c" stroke-width="3"/>
+<text x="250" y="334" fill="#ffc72c" font-size="15" font-weight="700" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif">Strike 80k/kg</text>
+<!-- payoff line (net of premium) -->
+<line x1="40" y1="270" x2="490" y2="270" stroke="#ffd6dc" stroke-dasharray="4 5" stroke-width="1.5"/>
+<text x="46" y="262" fill="#ffd6dc" font-size="13" font-family="Be Vietnam Pro,sans-serif">−20k premium</text>
+<polyline points="40,270 250,270 470,70" fill="none" stroke="#ffc72c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- durian on stool -->
+<g transform="translate(378 168)">
+<ellipse cx="0" cy="132" rx="62" ry="10" fill="#6d0718"/>
+<path d="M-44 70h88l-8 62h-72z" fill="#1f6fd1"/><path d="M-44 70h88v10h-88z" fill="#5d9cec"/>
+<path d="M-30 86h60l-4 30h-52z" fill="#1858a8"/>
+<ellipse cx="0" cy="34" rx="44" ry="40" fill="url(#dur)"/>
+<g fill="#5e6a14">
+<path d="M-30 6l-6-10 10 4z"/><path d="M-10 -4l-2-12 8 9z"/><path d="M12 -2l4-11 3 11z"/><path d="M30 10l9-8-2 11z"/>
+<path d="M-38 30l-11-2 9-6z"/><path d="M40 34l11-4-8 9z"/><path d="M-20 22l-6-9 9 3z"/><path d="M6 18l2-11 5 10z"/><path d="M22 30l8-7v10z"/><path d="M-6 40l-4-9 8 4z"/><path d="M-26 52l-8-5 9-2z"/><path d="M14 52l6-7 1 9z"/>
+</g>
+<path d="M0 -6q4-14 14-18" stroke="#5e3b12" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="-16" cy="16" rx="12" ry="7" fill="#e7ec9a" opacity=".55"/>
+</g>
+<!-- price sign -->
+<g transform="translate(100 96)">
+<rect x="0" y="0" width="132" height="78" rx="8" fill="#ffc72c"/>
+<rect x="6" y="6" width="120" height="66" rx="5" fill="none" stroke="#8a0a1f" stroke-width="2"/>
+<text x="66" y="32" fill="#8a0a1f" font-size="16" font-weight="800" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif">SẦU RIÊNG</text>
+<text x="66" y="56" fill="#8a0a1f" font-size="15" font-weight="700" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif">cọc 20k giữ giá</text>
+</g>
+</svg>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#basics">Basics</a><a href="#terms">Terms</a><a href="#markets">Markets</a><a href="#value">Value</a><a href="#drivers">Drivers</a><a href="#bs">Black–Scholes</a><a href="#caps">Caps</a><a href="#collars">Floors &amp; collars</a><a href="#irpractice">Rate options practice</a><a href="#fx">Currency options</a><a href="#quiz">Self-test</a>
+</nav>
+
+<main>
+<section class="band" id="basics"><div class="wrap prose">
+<h2>An option is the right, not the duty, to trade later</h2>
+<p><b>Definition.</b> An option is an agreement between two parties in which one party grants the other the right but not the obligation to buy or sell an asset for an agreed price at an agreed future time.</p>
+<p>Options have a <b>finite life</b> (they die at expiry) and a <b>definable value</b> (we can price them).</p>
+<div class="story"><b>Story: Bé Na and the Tết durian.</b> Three weeks before Tết, university student Bé Na pays Cô Ba at the Cái Mơn fruit stall a 20,000 VND deposit, "cọc giữ giá". In return Cô Ba promises that Na may buy one kilo of durian at 80,000 VND/kg on the 28th of the last lunar month.
+<br><br>
+If durian goes to 120k/kg on Tết eve (it always does, because every aunt needs one for the ancestor altar), Na pays 80k and is 40k better off, 20k after the deposit. If a bumper harvest crashes prices to 60k, Na simply walks away and buys at the market price. The most she can lose is the 20k deposit. Cô Ba, meanwhile, has to honour the deal whatever happens. That asymmetry is the whole point of an option.</div>
+<p>In this story Na is the <b>buyer (holder, long)</b> of a <b>call option</b>, Cô Ba is the <b>seller (writer, short)</b>, 80k is the <b>strike</b>, the 28th is the <b>expiry</b> and the 20k deposit is the <b>premium</b>.</p>
+</div></section>
+
+<section class="band alt" id="terms"><div class="wrap">
+<h2>Seven words you must own before the exam</h2>
+<div class="terms">
+<div class="term"><h4>Call option</h4><p>Right to <b>buy</b> at the strike. Na's durian deposit. Profits when the price rises.</p></div>
+<div class="term"><h4>Put option</h4><p>Right to <b>sell</b> at the strike. Ông Sáu, a coffee farmer in Buôn Ma Thuột, buys the right to sell his beans at 120k/kg, so a price crash cannot ruin his Tết.</p></div>
+<div class="term"><h4>Exercise (strike) price, X</h4><p>The price fixed today at which the trade may happen later. The "giá chốt".</p></div>
+<div class="term"><h4>Expiration date</h4><p>The last day the right exists. After that the deposit slip is as useful as last year's lì xì envelope.</p></div>
+<div class="term"><h4>American option</h4><p>Can be exercised on <b>any day</b> up to expiry. Like a phở voucher you can use any day this month.</p></div>
+<div class="term"><h4>European option</h4><p>Can be exercised <b>only on</b> the expiry date. Like a phở voucher valid only on Sunday morning. Nothing to do with Europe.</p></div>
+<div class="term"><h4>Option premium</h4><p>The price the buyer pays the seller for the right. Paid up front and never refunded.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="markets"><div class="wrap">
+<h2>Options trade on exchanges or are tailor-made over the counter</h2>
+<div class="two">
+<div>
+<h3>Exchange traded options (ETO)</h3>
+<ul>
+<li>Standardised contracts, like futures: fixed sizes, strikes and expiry dates.</li>
+<li>Margin is charged to the <b>seller (writer) only</b>, managed by the clearing house. The buyer has already paid the premium and can lose no more.</li>
+</ul>
+<div class="story"><b>Like Bến Thành market with printed price tags.</b> Everyone gets the same product at the same posted price, and the market manager guarantees the deal.</div>
+</div>
+<div>
+<h3>Over the counter options (OTC)</h3>
+<ul>
+<li>Customised between two parties, usually a bank and a client.</li>
+<li>No margining.</li>
+<li>Most options in FX and money markets are OTC.</li>
+</ul>
+<div class="story"><b>Like ordering from your cousin's tailor shop in Hội An.</b> Made exactly to your size, but you must trust your cousin to deliver, and nobody else will buy a suit cut for you.</div>
+</div>
+</div>
+<h3>ETO vs OTC side by side</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>ETO</th><th>OTC</th></tr></thead>
+<tbody>
+<tr><td><b>Pricing</b></td><td>Displayed on screen, set by standardised pricing mechanisms.</td><td>Agreed between buyer and seller using both parties' pricing conventions.</td></tr>
+<tr><td><b>Liquidity</b></td><td>Strikes near the current market are very liquid. Deep out-of-the-money options are hard to get two-way prices on.</td><td>Very illiquid where an active ETO market exists for the same thing.</td></tr>
+<tr><td><b>Cost</b></td><td>A function of strike and market price. Volume does not change the price.</td><td>Whatever buyer and seller agree. Volume can change the price.</td></tr>
+<tr><td><b>Credit risk</b></td><td>Exposure is to the exchange.</td><td>Exposure is to the counterparty.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="value"><div class="wrap">
+<h2>Premium = intrinsic value + time value</h2>
+<div class="two">
+<div>
+<p><b>Intrinsic value</b> is what the holder would get by exercising right now. It depends on <b>moneyness</b>: where the spot price S sits relative to the strike X.</p>
+<div class="formula">Call intrinsic = max(S − X, 0)
+Put intrinsic  = max(X − S, 0)
+Time value     = Premium − Intrinsic value</div>
+<p><b>Time value</b> is the extra people pay for the chance that things get even better before expiry. It shrinks to zero at expiry, which is why an option at expiry is worth its intrinsic value only.</p>
+</div>
+<div>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Call</th><th>Put</th><th>Intrinsic value</th></tr></thead>
+<tbody>
+<tr><td><b>In the money (ITM)</b></td><td>S &gt; X</td><td>S &lt; X</td><td>&gt; 0</td></tr>
+<tr><td><b>At the money (ATM)</b></td><td>S = X</td><td>S = X</td><td>= 0</td></tr>
+<tr><td><b>Out of the money (OTM)</b></td><td>S &lt; X</td><td>S &gt; X</td><td>= 0</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="story"><b>Worked example: the durian price board.</b> Today durian sells for 95k/kg. Cô Ba quotes these premiums for options expiring on Tết eve:
+<div class="scroll"><table>
+<thead><tr><th>Option</th><th>Premium</th><th>Moneyness</th><th>Intrinsic</th><th>Time value</th></tr></thead>
+<tbody>
+<tr><td>Call, X = 80k</td><td>19k</td><td>ITM (95 &gt; 80)</td><td>15k</td><td>4k</td></tr>
+<tr><td>Call, X = 95k</td><td>7k</td><td>ATM</td><td>0</td><td>7k</td></tr>
+<tr><td>Call, X = 110k</td><td>2k</td><td>OTM (95 &lt; 110)</td><td>0</td><td>2k</td></tr>
+<tr><td>Put, X = 110k</td><td>17k</td><td>ITM (95 &lt; 110)</td><td>15k</td><td>2k</td></tr>
+<tr><td>Put, X = 80k</td><td>1k</td><td>OTM (95 &gt; 80)</td><td>0</td><td>1k</td></tr>
+</tbody></table></div>
+Notice the ATM option carries the most time value. That is where uncertainty about finishing in or out of the money is greatest.</div>
+</div></section>
+
+<section class="band" id="drivers"><div class="wrap">
+<h2>Seven inputs decide the premium</h2>
+<div class="two">
+<div>
+<ol class="steps">
+<li>Current spot price, S</li>
+<li>Exercise (strike) price, X</li>
+<li>Put or call</li>
+<li>Term to maturity, t</li>
+<li>Short-term interest rate, r (continuously compounded)</li>
+<li>Volatility of the underlying, σ</li>
+<li>American or European style</li>
+</ol>
+</div>
+<div>
+<h3 style="margin-top:0">What happens when each input rises</h3>
+<div class="scroll"><table>
+<thead><tr><th>If this goes up</th><th>Call</th><th>Put</th><th>Street logic</th></tr></thead>
+<tbody>
+<tr><td>Share price S</td><td class="up">↑</td><td class="down">↓</td><td>Durian gets dearer: the right to buy at 80k is worth more, the right to sell at 80k less.</td></tr>
+<tr><td>Strike X</td><td class="down">↓</td><td class="up">↑</td><td>Promising to buy at 100k is a worse deal than at 80k.</td></tr>
+<tr><td>Time to maturity</td><td class="up">↑</td><td class="up">↑</td><td>More days for prices to move, like more days before Tết for aunties to panic-buy.</td></tr>
+<tr><td>Volatility</td><td class="up">↑</td><td class="up">↑</td><td>Wilder prices mean bigger possible wins, while the loss is still capped at the premium.</td></tr>
+<tr><td>Interest rate</td><td class="up">↑</td><td class="down">↓</td><td>Paying X later is cheaper in today's money when rates are high, which helps buyers (calls) and hurts sellers (puts).</td></tr>
+</tbody></table></div>
+<p class="small">Call and put values do not depend on personal preferences or on the expected return of the share. Whether Na adores durian or hates the smell changes nothing.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="bs"><div class="wrap">
+<h2>Black–Scholes gives the fair value of a European option</h2>
+<div class="two">
+<div>
+<div class="formula">C = S·N(d1) − X·e^(−rt)·N(d2)
+P = X·e^(−rt)·N(−d2) − S·N(−d1)
+
+d1 = [ ln(S/X) + (r + σ²/2)·t ] / (σ·√t)
+d2 = d1 − σ·√t</div>
+<p class="small">Watch the brackets in d1: the whole numerator is divided by σ√t.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Symbol</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>C, P</td><td>Call premium, put premium</td></tr>
+<tr><td>S</td><td>Spot price of the underlying</td></tr>
+<tr><td>X</td><td>Exercise price</td></tr>
+<tr><td>r</td><td>Risk-free rate, p.a., continuous</td></tr>
+<tr><td>t</td><td>Time to maturity in years</td></tr>
+<tr><td>σ</td><td>Volatility, p.a.</td></tr>
+<tr><td>N( )</td><td>Cumulative standard normal distribution</td></tr>
+</tbody></table></div>
+</div>
+
+<h3>Worked example: Happy Durian JSC</h3>
+<p>Shares of the (entirely fictional) Happy Durian JSC, ticker SRV, trade at 60,000 VND. You want a 3-month European call and put with strike 55,000 VND. The risk-free rate is 8% p.a. and volatility is 25% p.a. Prices below are in thousand VND.</p>
+<p><b>S = 60, X = 55, r = 0.08, σ = 0.25, t = 0.25</b></p>
+<ol class="steps">
+<li><b>d1 and d2.</b><br><code>ln(60/55) = 0.0870</code>; <code>(r + σ²/2)·t = (0.08 + 0.03125) × 0.25 = 0.0278</code>; <code>σ√t = 0.25 × 0.5 = 0.125</code><br>
+<code>d1 = (0.0870 + 0.0278) / 0.125 = 0.9186</code>; <code>d2 = 0.9186 − 0.125 = 0.7936</code></li>
+<li><b>N(d1) and N(d2) by interpolating the normal table.</b><br>
+<code>N(0.9186) = N(0.91) + 0.86 × [N(0.92) − N(0.91)] = 0.8186 + 0.86 × 0.0026 = 0.8208</code><br>
+<code>N(0.7936) = N(0.79) + 0.36 × [N(0.80) − N(0.79)] = 0.7852 + 0.36 × 0.0029 = 0.7862</code></li>
+<li><b>Call price.</b><br><code>X·e^(−rt) = 55 × e^(−0.02) = 53.911</code><br>
+<code>C = 60 × 0.8208 − 53.911 × 0.7862 = 49.248 − 42.385 = 6.86</code> → about <b>6,860 VND</b></li>
+<li><b>Put price.</b> Use N(−d) = 1 − N(d): <code>N(−d1) = 0.1792</code>, <code>N(−d2) = 0.2138</code><br>
+<code>P = 53.911 × 0.2138 − 60 × 0.1792 = 11.526 − 10.752 = 0.77</code> → about <b>770 VND</b></li>
+<li><b>Sanity check (put–call parity).</b> <code>C − P = S − X·e^(−rt)</code> → <code>6.86 − 0.77 = 6.09</code> and <code>60 − 53.91 = 6.09</code>. It matches, so no arithmetic disaster.</li>
+</ol>
+<p>The call is deep in the money (intrinsic 5, time value 1.86). The put is out of the money, so all 0.77 is time value.</p>
+
+<h3>Try it yourself: option price lab</h3>
+<p>Move the sliders and watch the premium react. The chart shows today's Black–Scholes value (solid) against the value at expiry (dashed) across a range of spot prices. Set the foreign rate / dividend yield above zero to price a currency option (see the currency section).</p>
+<div class="lab">
+<div class="ctl">
+<label for="iS"><span>Spot price S <output id="oS"></output></span><input type="range" id="iS" min="20" max="120" step="0.5" value="60"></label>
+<label for="iX"><span>Strike X <output id="oX"></output></span><input type="range" id="iX" min="20" max="120" step="0.5" value="55"></label>
+<label for="ir"><span>Risk-free rate r <output id="or"></output></span><input type="range" id="ir" min="0" max="0.2" step="0.0025" value="0.08"></label>
+<label for="iv"><span>Volatility σ <output id="ov"></output></span><input type="range" id="iv" min="0.05" max="0.8" step="0.01" value="0.25"></label>
+<label for="it"><span>Time to maturity <output id="ot"></output></span><input type="range" id="it" min="1" max="24" step="1" value="3"></label>
+<label for="iq"><span>Foreign rate / dividend yield q <output id="oq"></output></span><input type="range" id="iq" min="0" max="0.15" step="0.0025" value="0"></label>
+<div class="presets"><button type="button" id="pA">Happy Durian example</button><button type="button" id="pB">Slide-style $42 / $40</button></div>
+</div>
+<div>
+<div class="res" id="res"></div>
+<svg id="chart" role="img" aria-label="Option value against spot price"></svg>
+<p class="small" id="leg"></p>
+</div>
+</div>
+
+<h3>Black–Scholes assumes a very calm world</h3>
+<div class="scroll"><table>
+<thead><tr><th>Assumption</th><th>Reality check, Saigon edition</th></tr></thead>
+<tbody>
+<tr><td>Returns on the underlying are lognormally distributed</td><td>Prices cannot go below zero, a property durian sellers are grateful for.</td></tr>
+<tr><td>Trading is continuous</td><td>The model has never seen the market close for a week over Tết.</td></tr>
+<tr><td>The share price follows a random walk in continuous time</td><td>Like a motorbike weaving through Hàng Xanh roundabout: you can't predict the next step.</td></tr>
+<tr><td>The short-term rate is known and constant through the option's life</td><td>Nice in theory.</td></tr>
+<tr><td>Volatility is constant through the option's life</td><td>Clearly the model has never watched durian prices in the last week before Tết.</td></tr>
+<tr><td>The option is European</td><td>Sunday-only phở voucher.</td></tr>
+<tr><td>The share pays no dividends or other distributions</td><td>No lì xì from the company, please.</td></tr>
+<tr><td>Value at expiry is intrinsic value only</td><td>On the last day, there is no time left to hope.</td></tr>
+<tr><td>The value of an option cannot be negative</td><td>You can always tear up the deposit slip and walk away.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="caps"><div class="wrap">
+<h2>An interest rate cap is a ceiling on what a borrower pays</h2>
+<div class="two">
+<div>
+<p><b>Definition.</b> A cap is a ceiling rate agreement. If rates go above an agreed level (the ceiling), the institution that sold the cap compensates the buyer for the difference between the actual rate and the ceiling rate.</p>
+<h3>Cap characteristics</h3>
+<ul>
+<li>A cap is a <b>series of European options</b>, one per rate reset, called <b>caplets</b>.</li>
+<li>Each caplet can be seen as a <b>put option on the underlying instrument</b> (the right to sell the discount security at the price implied by the strike yield) or as a <b>call option on the interest rate</b>. Both views are correct, because bond prices fall when rates rise.</li>
+<li>It is a <b>contract for differences</b>: only the interest difference is paid, never the principal.</li>
+<li>The typical buyer is a <b>borrower</b>.</li>
+</ul>
+</div>
+<div>
+<div class="story"><b>Story: Xe Máy Vù Vù motorbike dealership.</b> Anh Long's dealership in Thủ Đức borrows 2 billion VND for one year at a floating rate that resets every quarter. Today's rate is 9.00%. Long lies awake fearing a rate spike right before the Tết sales rush, so he buys a one-year <b>cap struck at 10.00%</b> on 2 billion VND notional.
+<br><br>
+Standard arrangement: the premium is paid up front, and any interest difference is settled <b>in arrears</b> (at the end of the quarter it relates to). No principal changes hands.</div>
+</div>
+</div>
+<h3>Cap cash flows for Anh Long</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Date</th><th>Market rate set</th><th>Caplet</th><th>Cash flow</th></tr></thead>
+<tbody>
+<tr><td>Day 0</td><td>9.00%</td><td>First quarter's rate already known, no caplet</td><td>Long pays the premium to the bank.</td></tr>
+<tr><td>Day 90 (1st reset)</td><td>9.60%</td><td>Lapses (9.60% &lt; 10%)</td><td>Nothing paid at day 180.</td></tr>
+<tr><td>Day 180 (2nd reset)</td><td>11.20%</td><td>Exercised</td><td>Bank owes 2,000,000,000 × 1.20% × 90/365 = <b>5,917,808 VND</b>, paid at day 270.</td></tr>
+<tr><td>Day 270 (3rd reset)</td><td>10.50%</td><td>Exercised</td><td>Bank pays the 5,917,808 VND now, and owes 2,000,000,000 × 0.50% × 90/365 = <b>2,465,753 VND</b>, paid at day 360.</td></tr>
+<tr><td>Day 360 (cap expiry)</td><td>8.90%</td><td>Rate irrelevant, loan matures</td><td>Bank pays 2,465,753 VND.</td></tr>
+</tbody></table></div>
+<p>Whatever happens, Long's effective borrowing cost never exceeds 10% plus the premium spread over the year. He keeps the benefit if rates fall.</p>
+</div></section>
+
+<section class="band alt" id="collars"><div class="wrap">
+<h2>Floors protect against falls, and a collar combines cap and floor</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:0">Floor</h3>
+<p>A floor protects against prices or rates falling below an agreed level. The seller "guarantees" the level; if the market falls below it, the seller compensates the buyer. A <b>lender</b> or investor in floating-rate assets is the typical buyer.</p>
+<div class="story"><b>Story.</b> Bà Tư has 500 million VND in a floating-rate deposit that funds her phở stall's renovation. She buys a floor at 6%: if deposit rates sink to 5%, the bank makes up the 1% difference, and her new plastic stools are safe.</div>
+<h3>Collar</h3>
+<p>A combination of a cap and a floor that sets a range of highest and lowest rates (or prices). The premium earned on the sold option offsets the premium paid on the bought one.</p>
+</div>
+<div>
+<h3 style="margin-top:0">Borrower's collar</h3>
+<p>A borrower <b>buys a cap</b> from its bank and <b>sells a floor</b> to the same bank.</p>
+<ul>
+<li>When rates rise above the cap, the bank compensates the borrower.</li>
+<li>When rates fall below the floor, the borrower pays the bank the difference between the floor and the market rate.</li>
+</ul>
+<p>Anh Long's collar: buy cap at 10%, sell floor at 7%. His floating cost is now kept inside a 7% to 10% corridor.</p>
+<div class="corr" aria-label="Effective borrowing rate under the collar for different market rates">
+<div><span>Market 5%</span><i><b style="left:0;width:70%;background:var(--redt)">Pays 7% (floor bites)</b></i></div>
+<div><span>Market 8.5%</span><i><b style="left:0;width:85%;background:#8d6a00">Pays 8.5% (in range)</b></i></div>
+<div><span>Market 12%</span><i><b style="left:0;width:100%;background:var(--jade)">Pays 10% (cap bites)</b></i></div>
+</div>
+</div>
+</div>
+<h3>Pricing a collar</h3>
+<div class="formula">P_collar = P_cap − P_floor
+P_cap   = sum of the prices of the caplets
+P_floor = sum of the prices of the floorlets</div>
+<div class="story"><b>Numbers.</b> Long's three caplets cost 4.1m, 3.6m and 3.3m VND, so P_cap = 11.0m. The three floorlets he sells are worth 2.5m, 3.0m and 3.4m, so P_floor = 8.9m. Net collar cost = 11.0m − 8.9m = <b>2.1m VND</b>.
+<br><br>
+<b>Zero-cost collar.</b> Choose the strikes so the premium paid equals the premium earned. Long could raise the floor strike from 7% to about 7.5% until the floor is worth 11.0m. He then pays nothing up front, but gives up more of the benefit if rates fall. There is no free bánh mì.</div>
+<p class="small">Caplet and floorlet prices here are made up for practice.</p>
+</div></section>
+
+<section class="band" id="irpractice"><div class="wrap">
+<h2>Practice: spot the moneyness of interest rate options</h2>
+<div class="two">
+<div>
+<h3 style="margin-top:0">A. Options on 10-year bond futures</h3>
+<p>Bond futures are quoted as a price (100 minus yield). The futures market is at <b>95.00</b>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Strike</th><th>Put premium</th><th>Call premium</th></tr></thead>
+<tbody><tr><td>94.50</td><td>0.08</td><td>0.60</td></tr><tr><td>94.75</td><td>0.13</td><td>0.36</td></tr><tr><td>95.00</td><td>0.20</td><td>0.20</td></tr><tr><td>95.25</td><td>0.37</td><td>0.12</td></tr></tbody>
+</table></div>
+<p>Which options have intrinsic value? Time value? Which are ATM, ITM and OTM?</p>
+<details><summary>Show answers for A</summary>
+<p>Because the quote is a price, use the normal rules: call ITM if X &lt; 95.00, put ITM if X &gt; 95.00.</p>
+<ul>
+<li><b>Intrinsic value:</b> call 94.50 (0.50), call 94.75 (0.25), put 95.25 (0.25).</li>
+<li><b>Time value:</b> every option has some. Call 94.50: 0.60 − 0.50 = 0.10; call 94.75: 0.11; put 95.25: 0.12; all others are pure time value.</li>
+<li><b>ATM:</b> both 95.00 options.</li>
+<li><b>ITM:</b> calls at 94.50 and 94.75; put at 95.25.</li>
+<li><b>OTM:</b> puts at 94.50 and 94.75; call at 95.25.</li>
+</ul></details>
+</div>
+<div>
+<h3 style="margin-top:0">B. Options on a government bond, strikes quoted as yields</h3>
+<p>The fictional "Saigon Govt 5% 2031" bond trades at a market yield of <b>3.00%</b>. The options are on the bond's price, but the strikes are quoted as yields.</p>
+<div class="scroll"><table>
+<thead><tr><th>Strike yield</th><th>Put premium</th><th>Call premium</th></tr></thead>
+<tbody><tr><td>3.10%</td><td>0.10</td><td>0.55</td></tr><tr><td>3.05%</td><td>0.16</td><td>0.38</td></tr><tr><td>3.00%</td><td>0.22</td><td>0.22</td></tr><tr><td>2.95%</td><td>0.41</td><td>0.12</td></tr></tbody>
+</table></div>
+<details><summary>Show answers for B</summary>
+<p>Trap alert: a higher yield means a lower price. A strike yield <b>above</b> 3.00% is a strike <b>price below</b> today's price.</p>
+<ul>
+<li><b>Call ITM</b> (right to buy cheap): strike yields 3.10% and 3.05%.</li>
+<li><b>Put ITM</b> (right to sell dear): strike yield 2.95%.</li>
+<li><b>ATM:</b> both 3.00% options, which are pure time value.</li>
+<li><b>OTM:</b> puts at 3.10% and 3.05%; call at 2.95%.</li>
+<li><b>Intrinsic value:</b> only the ITM options. Every option has time value.</li>
+</ul>
+<p>If instead the option were written on the <i>rate</i> itself (like a caplet), flip it: a call on the rate is ITM when the market yield is above the strike yield.</p></details>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="fx"><div class="wrap">
+<h2>Currency options: the right to swap one currency for another</h2>
+<div class="two">
+<div>
+<p><b>Definition.</b> A currency option gives the right but not the obligation to buy or sell one currency against another at a specified price during a specified period.</p>
+<h3>Why hedgers like them</h3>
+<p>FX futures lack flexibility and can trigger margin calls, so many FX hedgers prefer options. Both puts and calls exist. The premium is quoted <b>in USD per unit of the commodity currency</b> (the currency being bought or sold against USD, such as AUD in AUD/USD). They trade OTC and on exchanges.</p>
+<div class="scroll"><table>
+<thead><tr><th>OTC currency options</th><th>Exchange traded</th></tr></thead>
+<tbody><tr><td>Usually sold by banks, tailored to the client's needs. Illiquid secondary market.</td><td>Standardised like futures. Liquid and competitively priced. Come as cash currency options and options on currency futures.</td></tr></tbody>
+</table></div>
+<h3>Every currency option is both a call and a put</h3>
+<p>Every FX deal buys one currency and sells another. So an option to buy AUD against USD is an <b>AUD call</b> and a <b>USD put</b> at the same time. Closer to home: the right to buy USD with VND before your study-abroad tuition is due is a <b>USD call / VND put</b>.</p>
+</div>
+<div>
+<h3 style="margin-top:0">What happens at exercise</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>Buyer</th><th>Seller</th></tr></thead>
+<tbody>
+<tr><td><b>Cash call</b></td><td>Receives commodity currency, pays USD</td><td>Delivers commodity currency, receives USD</td></tr>
+<tr><td><b>Cash put</b></td><td>Delivers commodity currency, receives USD</td><td>Delivers USD, receives commodity currency</td></tr>
+<tr><td><b>Call on futures</b></td><td>Takes a long position in the nearest futures contract</td><td>Takes a short position in the nearest futures contract</td></tr>
+<tr><td><b>Put on futures</b></td><td>Takes a short position in the nearest futures contract</td><td>Takes a long position in the nearest futures contract</td></tr>
+</tbody></table></div>
+<h3>Factors affecting currency option prices</h3>
+<p>Time to maturity, volatility, the spot exchange rate and <b>relative interest rates</b> (domestic versus foreign).</p>
+<h3>Moneyness with exchange rates</h3>
+<div class="scroll"><table>
+<thead><tr><th>Relationship</th><th>Call</th><th>Put</th></tr></thead>
+<tbody>
+<tr><td>Strike &lt; current rate</td><td>ITM</td><td>OTM</td></tr>
+<tr><td>Strike = current rate</td><td>ATM</td><td>ATM</td></tr>
+<tr><td>Strike &gt; current rate</td><td>OTM</td><td>ITM</td></tr>
+</tbody></table></div>
+</div>
+</div>
+
+<h3>Valuing cash currency options</h3>
+<p>A foreign currency is like a share that pays a continuous dividend yield equal to the foreign interest rate r<sub>f</sub>. When a US company buys one unit of foreign currency, it invests S<sub>0</sub> dollars, and earning the foreign rate returns r<sub>f</sub>·S<sub>0</sub> dollars. So we use the Black–Scholes formula for a stock with a continuous dividend yield, with <b>S = the current spot exchange rate</b> and the yield set to r<sub>f</sub> (this version is often called Garman–Kohlhagen):</p>
+<div class="formula">c = S·e^(−rf·t)·N(d1) − X·e^(−r·t)·N(d2)
+p = X·e^(−r·t)·N(−d2) − S·e^(−rf·t)·N(−d1)
+d1 = [ ln(S/X) + (r − rf + σ²/2)·t ] / (σ·√t)
+d2 = d1 − σ·√t</div>
+<div class="story"><b>Story: Hạt Điều Giòn Tan Co.</b> This (fictional) Bình Phước cashew exporter will receive AUD 1,000,000 from an Australian supermarket in 3 months. The boss, Chị Mai, fears the AUD will weaken against the USD before the money arrives. She buys an <b>AUD put / USD call</b>, strike 0.6500 USD per AUD.
+<br><br>
+Inputs: S = 0.6600, X = 0.6500, r (USD) = 4.5%, r<sub>f</sub> (AUD) = 4.0%, σ = 10%, t = 0.25.
+<br>d1 = [ln(0.66/0.65) + (0.045 − 0.040 + 0.005) × 0.25] / (0.10 × 0.5) = (0.01527 + 0.00250) / 0.05 = <b>0.3553</b>; d2 = <b>0.3053</b>
+<br>N(−d1) = 0.3612, N(−d2) = 0.3800
+<br>p = 0.65 × e^(−0.01125) × 0.3800 − 0.66 × e^(−0.01) × 0.3612 ≈ 0.2442 − 0.2360 = <b>0.0083 USD per AUD</b>
+<br><br>
+For AUD 1,000,000 the premium is about <b>USD 8,300</b>. The put is OTM today (strike 0.65 &lt; spot 0.66), which is why it is cheap. Think of it as an insurance policy with a 1-cent deductible. You can check this in the price lab above: S 66, X 65, r 4.5%, σ 10%, 3 months, q 4%, then divide the answer by 100.</div>
+</div></section>
+
+<section class="band" id="quiz"><div class="wrap prose">
+<h2>Self-test before the tutorial</h2>
+<details><summary>1. Chú Năm pays 5k for the right to sell 100 bowls of phở noodles to a supplier at 30k per bowl-pack next month. Call or put? Who is the writer?</summary><p>A <b>put</b> (right to sell). Chú Năm is the holder; the supplier who receives the 5k premium is the writer and must buy if Chú Năm exercises.</p></details>
+<details><summary>2. A call has strike 80, spot 92 and premium 15. Find intrinsic and time value.</summary><p>Intrinsic = 92 − 80 = 12. Time value = 15 − 12 = 3. The call is ITM.</p></details>
+<details><summary>3. Volatility of Happy Durian JSC doubles. What happens to the call and the put?</summary><p>Both rise. The holder's loss is capped at the premium, so more volatility only adds upside.</p></details>
+<details><summary>4. Why does the exchange charge margin to the option writer but not the buyer?</summary><p>The buyer has paid the premium in full and can lose nothing more. The writer has an open-ended obligation, so the clearing house needs collateral.</p></details>
+<details><summary>5. A borrower wants protection against rising rates but refuses to pay any premium. What can they use, and what is the catch?</summary><p>A <b>zero-cost collar</b>: buy a cap and sell a floor with equal premiums. The catch: if rates fall below the floor, the borrower pays the bank the difference, so they give up the benefit of low rates.</p></details>
+<details><summary>6. An option to buy JPY with USD is a JPY ___ and a USD ___.</summary><p>JPY call and USD put.</p></details>
+<details><summary>7. Name three Black–Scholes assumptions a durian trader would laugh at.</summary><p>Constant volatility, continuous trading (markets close for Tết) and a constant known interest rate. Any three from the assumptions table are fine.</p></details>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0">BAFI 3192 Risk Management, Topic 6: Options. Study note covering the same concepts as the lecture slides, with new practice examples.</p>
+<p class="small" style="color:#ffd6dc;margin:6px 0 0">All people, companies, prices and rates in the examples are made up for practice.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y};
+const N=x=>0.5*(1+erf(x/Math.SQRT2));
+const price=(S,X,r,v,t,q)=>{
+ if(t<=0)return{c:Math.max(S-X,0),p:Math.max(X-S,0),d1:NaN,d2:NaN};
+ const d1=(Math.log(S/X)+(r-q+v*v/2)*t)/(v*Math.sqrt(t)),d2=d1-v*Math.sqrt(t);
+ return{d1,d2,c:S*Math.exp(-q*t)*N(d1)-X*Math.exp(-r*t)*N(d2),p:X*Math.exp(-r*t)*N(-d2)-S*Math.exp(-q*t)*N(-d1)};
+};
+const ids=['S','X','r','v','t','q'];
+const val=()=>Object.fromEntries(ids.map(k=>[k,parseFloat($('i'+k).value)]));
+const pct=x=>(x*100).toFixed(x*100%1?2:0)+'%';
+const svg=$('chart');
+const ns='http://www.w3.org/2000/svg';
+const draw=()=>{
+ const o=val(),t=o.t/12;
+ $('oS').textContent=o.S;$('oX').textContent=o.X;$('or').textContent=pct(o.r);$('ov').textContent=pct(o.v);$('ot').textContent=o.t+(o.t>1?' months':' month');$('oq').textContent=pct(o.q);
+ const R=price(o.S,o.X,o.r,o.v,t,o.q);
+ const ic=Math.max(o.S-o.X,0),ip=Math.max(o.X-o.S,0);
+ const mon=o.S>o.X?['ITM','OTM']:o.S<o.X?['OTM','ITM']:['ATM','ATM'];
+ const cells=[['Call premium',R.c.toFixed(2)],['Put premium',R.p.toFixed(2)],['d1 / d2',R.d1.toFixed(4)+' / '+R.d2.toFixed(4)],['N(d1) / N(d2)',N(R.d1).toFixed(4)+' / '+N(R.d2).toFixed(4)],['Call: '+mon[0],'IV '+ic.toFixed(2)+' · TV '+(R.c-ic).toFixed(2)],['Put: '+mon[1],'IV '+ip.toFixed(2)+' · TV '+(R.p-ip).toFixed(2)]];
+ $('res').innerHTML=cells.map(([a,b],i)=>`<div><small>${a}</small><strong style="font-size:${i<2?22:15}px">${b}</strong></div>`).join('');
+ const W=svg.clientWidth||600,H=280,pl=40,pr=12,pt=14,pb=30;
+ const lo=o.X*0.5,hi=o.X*1.5,n=80;
+ const pts=[...Array(n+1)].map((_,i)=>{const s=lo+(hi-lo)*i/n,q=price(s,o.X,o.r,o.v,t,o.q);return{s,c:q.c,p:q.p,ic:Math.max(s-o.X,0),ip:Math.max(o.X-s,0)}});
+ const ymax=Math.max(...pts.map(d=>Math.max(d.c,d.p,d.ic,d.ip)))*1.05||1;
+ const x=s=>pl+(s-lo)/(hi-lo)*(W-pl-pr),y=v=>pt+(1-v/ymax)*(H-pt-pb);
+ const path=k=>'M'+pts.map(d=>x(d.s).toFixed(1)+','+y(d[k]).toFixed(1)).join('L');
+ const ink=getComputedStyle(document.body).color;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<line x1="${pl}" y1="${y(0)}" x2="${W-pr}" y2="${y(0)}" stroke="currentColor" opacity=".4"/>
+<line x1="${x(o.X)}" y1="${pt}" x2="${x(o.X)}" y2="${y(0)}" stroke="#ffc72c" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="${x(o.X)}" y="${H-10}" font-size="13" text-anchor="middle" fill="currentColor">X = ${o.X}</text>
+<text x="${pl}" y="${H-10}" font-size="13" fill="currentColor">${lo.toFixed(0)}</text>
+<text x="${W-pr}" y="${H-10}" font-size="13" text-anchor="end" fill="currentColor">${hi.toFixed(0)}</text>
+<text x="${pl-6}" y="${pt+10}" font-size="13" text-anchor="end" fill="currentColor">${ymax.toFixed(0)}</text>
+<path d="${path('ic')}" fill="none" stroke="var(--redt)" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="${path('ip')}" fill="none" stroke="var(--jade)" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="${path('c')}" fill="none" stroke="var(--redt)" stroke-width="3"/>
+<path d="${path('p')}" fill="none" stroke="var(--jade)" stroke-width="3"/>
+<circle cx="${x(Math.min(Math.max(o.S,lo),hi))}" cy="${y(R.c)}" r="6" fill="var(--redt)"/>
+<circle cx="${x(Math.min(Math.max(o.S,lo),hi))}" cy="${y(R.p)}" r="6" fill="var(--jade)"/>
+<text x="${x(hi)-4}" y="${y(pts[n].c)-8}" font-size="13" font-weight="700" text-anchor="end" fill="var(--redt)">Call</text>
+<text x="${x(lo)+4}" y="${y(pts[0].p)-8}" font-size="13" font-weight="700" fill="var(--jade)">Put</text>`;
+ svg.style.color=ink;
+ $('leg').textContent='Horizontal axis: spot price. Solid lines are option values today, dashed lines are values at expiry; the gap between them is time value. Dots mark the current spot.';
+};
+ids.forEach(k=>$('i'+k).addEventListener('input',draw));
+const set=o=>{for(const k in o)$('i'+k).value=o[k];draw()};
+$('pA').addEventListener('click',()=>set({S:60,X:55,r:0.08,v:0.25,t:3,q:0}));
+$('pB').addEventListener('click',()=>set({S:42,X:40,r:0.1,v:0.2,t:6,q:0}));
+const ro=new ResizeObserver(draw);ro.observe(svg);
+draw();
+}
+</script>
+</body>
+</html>
