@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-class Excel exercises · Week 8 Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d1b16;--sun:#ffd23f;--red:#da251d;--blue:#1d4fa0}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#f7f3ea}
+body{margin:0;color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1{font:800 clamp(30px,4.6vw,46px)/1.05 "Baloo 2",sans-serif;margin:0}
+h2{font:800 clamp(22px,3vw,28px)/1.15 "Baloo 2",sans-serif;margin:0 0 10px}
+.w{max-width:960px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--sun);padding:22px 0 24px}
+header p{margin:8px 0 0;max-width:60ch}
+main{padding:26px 0 44px;display:grid;gap:20px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px 22px;box-shadow:4px 4px 0 var(--ink)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tag{background:var(--ink);color:#fff;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.tag.y{background:var(--sun);color:var(--ink)}
+.q{font-size:18px;margin:0 0 12px}
+.q b{color:var(--blue)}
+ol,ul{margin:0;padding-left:1.3em}
+li{margin:6px 0}
+.dl{display:inline-flex;align-items:center;gap:10px;margin-top:6px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;font-size:17px;border:2px solid var(--ink);border-radius:12px;padding:12px 18px;box-shadow:3px 3px 0 var(--ink);min-height:48px}
+.dl:hover{background:#b81d16}
+.dl:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.small{font-size:14px;color:#4d4634;margin:10px 0 0}
+.key{display:inline-block;width:14px;height:14px;border:1px solid #b9a66a;background:#fff2cc;vertical-align:-2px;margin-right:4px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.jump a{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;text-decoration:none}.jump a:hover{background:#fff8d6}
+.card.get{background:#fff8d6}
+.card.a2{border-top:8px solid #1f7a3a}
+footer{background:var(--blue);color:#fff;padding:16px 0;font-size:14px}
+</style><style>
+.w8nav{background:#1d4fa0;font:600 15px/1.3 "Be Vietnam Pro",system-ui,sans-serif;position:relative;z-index:20}
+.w8nav div{max-width:1240px;margin:0 auto;padding:6px max(16px,4vw);display:flex;gap:6px;align-items:center;overflow-x:auto}
+.w8nav b{color:#ffd23f;margin-right:8px;flex:none;font-weight:800}
+.w8nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;flex:none;min-height:36px;display:inline-flex;align-items:center}
+.w8nav a:hover{background:rgba(255,255,255,.15)}
+.w8nav a[aria-current]{background:#ffd23f;color:#1d1b16}
+.w8nav a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+</style></head><body><nav class="w8nav" aria-label="Week 8 materials"><div><b>Week 8 Options</b><a href="index.html">Recap</a><a href="game.html">Class game</a><a href="study-note.html">Detailed study note</a><a href="excel-exercise.html" aria-current="page">In-class Excel exercise</a></div></nav>
+<header><div class="w">
+ <h1>In-class Excel exercise</h1>
+ <p>BAFI 3192 · Week 8 Options. Two workshop activities: calculate and graph option profits, then option strategies, for a real company.</p>
+ <p class="jump"><a href="#q1">Activity 1: Calls and puts</a><a href="#q2">Activity 2: Covered call and protective put</a></p>
+</div></header>
+<main class="w">
+ <section class="card get" aria-labelledby="dl">
+  <h2 id="dl">Download the exercise workbook</h2>
+  <p>One Excel file for both activities. Download it, answer on your own computer, then save it and submit it as your lecturer instructs.</p>
+  <a class="dl" href="in-class-exercise-student-workbook.xlsx" download>⬇ Download the in-class exercise workbook (.xlsx)</a>
+  <p class="small">Sheets: Questions · A1 Example, charts and Working (Activity 1) · A2 Strategies, charts and Working (Activity 2). Opens in Excel, Google Sheets or Numbers.</p>
+ </section>
+ <section class="card" aria-labelledby="q1">
+  <h2 id="q1">Workshop Activity 1</h2>
+  <div class="meta"><span class="tag">⏳ 60 minutes</span><span class="tag y">Groups or individually</span></div>
+  <p class="q">Work in groups or individually to calculate and graph different cases for an option contract.</p>
+  <ol>
+   <li>Use the <b>A1</b> sheets in the workbook. Select <b>one company</b> and calculate and graph the profit for <b>both a call and a put option</b> on that company.</li>
+  </ol>
+  <p>For example, look at Apple stock and select options (both a call and a put). Include the price of each option (the premium) in your computation, and graph the profit chart of a sensitivity analysis for the share price gaining or losing <b>up to 10%</b> of the current price.</p>
+ </section>
+
+
+ <section class="card" aria-labelledby="how">
+  <h2 id="how">Activity 1: what to fill in</h2>
+  <ul>
+   <li><b>A1 Example sheet:</b> enter your company's current share price, a call and a put (strike and premium), the ±10% sensitivity limit, and the contract size in the <span class="key"></span>yellow input cells. Then write formulas for the terminal price and the profit of each position.</li>
+   <li><b>Sensitivity table:</b> fill 21 rows of price changes from −10% to +10% and work out the profit per share for bought and shorted stock, bought and written calls, and bought and written puts.</li>
+   <li><b>Chart sheets:</b> graph profit against the share price at expiry for the stock, the call and the put.</li>
+   <li><b>A1 Working sheet:</b> show your step-by-step working at −10%, 0% and +10%, the breakevens, maximum gain and loss, and a short interpretation.</li>
+   <li>Note your data source (for example the company's options chain on a finance website) and the date you looked it up.</li>
+  </ul>
+ </section>
+ <section class="card a2" aria-labelledby="q2">
+  <h2 id="q2">Workshop Activity 2</h2>
+  <div class="meta"><span class="tag">⏳ 60 minutes</span><span class="tag y">Groups</span></div>
+  <p class="q">Work in groups to calculate and graph different cases for option strategies.</p>
+  <ol>
+   <li>Use the <b>A2</b> sheets in the workbook. Select <b>one company</b> and calculate and graph the profit from <b>combining the stock with its call and put options</b>.</li>
+  </ol>
+  <p>For example, look at Apple stock and select options (both a call and a put). Include the price of each option (the premium) in your computation, and graph the profit chart of a sensitivity analysis for the share price gaining or losing <b>up to 10%</b> of the current price for these two strategies:</p>
+  <ul>
+   <li><b>Covered call:</b> hold the stock and write (sell) a call on it.</li>
+   <li><b>Protective put:</b> hold the stock and buy a put on it.</li>
+  </ul>
+  <p class="small">Tip: you can use the same company and option quotes as in Activity 1.</p>
+ </section>
+
+
+ <section class="card" aria-labelledby="how2">
+  <h2 id="how2">Activity 2: what to fill in</h2>
+  <ul>
+   <li><b>A2 Strategies sheet:</b> enter the share price, the call and put (strike and premium), the ±10% limit and the contract size in the <span class="key"></span>yellow cells. Then complete the key numbers: net cost, breakeven, maximum profit and maximum loss for each strategy.</li>
+   <li><b>Sensitivity table:</b> for 21 price changes from −10% to +10%, work out the profit per share for the long stock, short call, covered call, long put and protective put, and the total in dollars.</li>
+   <li><b>Chart sheets:</b> graph the covered call (stock, short call and combined) and the protective put (stock, long put and combined) against the share price at expiry.</li>
+   <li><b>A2 Working sheet:</b> show your working at −10%, 0% and +10%, and explain when each strategy suits an investor.</li>
+  </ul>
+ </section>
+</main>
+<footer><div class="w">BAFI 3192 · Week 8 Options</div></footer>
+</body></html>
